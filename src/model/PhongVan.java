@@ -14,13 +14,13 @@ import java.util.*;
 public class PhongVan {
 	
 	
-	public static final String TT_CHUA = "Chua phong van";
-	public static final String TT_DA ="Da phong van";
-	public static final String TT_HUY = "Da huy";
+	public static final String TT_CHUA = "Chưa phỏng vấn";
+	public static final String TT_DA ="Đã phỏng vấn";
+	public static final String TT_HUY = "Đã hủy";
 	
 	
-	public static final String KQ_DAT ="Dat";
-	public static final String KQ_KHONG_DAT = "Khong dat";
+	public static final String KQ_DAT ="Đạt";
+	public static final String KQ_KHONG_DAT = "Không đạt";
 	
 	
 	
@@ -351,7 +351,7 @@ public class PhongVan {
      * @return
      */
     
-    //danh gia ung vien sau phong van bang diem va nhan xet
+    // Đánh giá ứng viên sau phỏng vấn bằng điểm và nhận xét
     public boolean  chamDiem(double diem, String nhanXet) {
         if(Double.isNaN(diem) || diem < 0 || diem > 10) {
         	return false;
@@ -361,10 +361,18 @@ public class PhongVan {
             return false;
         }
         
-        if (TienIch.parseNgay(ngayPhongVan) == null
-                || chuyenGio(gioPhongVan) == null) {
-            return false;
+        // Tránh trường hợp tính điểm trước khi ngày phỏng vấn diễn ra. (BS)
+        LocalDate ngay = TienIch.parseNgay(ngayPhongVan);
+        LocalTime gio = chuyenGio(gioPhongVan);
+        
+        if (ngay == null || gio == null) {
+        	return false;
         }
+        LocalDateTime thoiDiemPV = LocalDateTime.of(ngay, gio);
+        
+        if(LocalDateTime.now().isBefore(thoiDiemPV)) {
+        	return false; //
+        }            
         
         this.diemPhongVan = diem;
         this.nhanXet = (nhanXet == null) ? "" : nhanXet;

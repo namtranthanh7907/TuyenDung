@@ -78,18 +78,18 @@ public class TestRunner {
         ViTriTuyenDung vt1 = taoViTri(2);
         HoSoUngVien hs1 = taoHoSo("HS01");
 
-        kiemTra("Them ho so hop le",
+        kiemTra("Thêm hồ sơ hợp lệ",
                 vt1.nopHoSo(hs1));
 
 
         // TEST 02: Khong cho them ho so trung ma
-        kiemTra("Khong cho them ho so trung ma",
+        kiemTra("Không cho thêm hồ sơ trùng mã",
                 !vt1.nopHoSo(taoHoSo("HS01"))
                 && vt1.demSoLuongUngVien() == 1);
 
 
         // TEST 03: Tim ho so
-        kiemTra("Tim ho so theo ma",
+        kiemTra("Tìm hồ sơ theo mã",
                 vt1.timHoSo("HS01") == hs1);
 
 
@@ -97,7 +97,7 @@ public class TestRunner {
         ViTriTuyenDung vt2 = taoViTri(2);
         vt2.nopHoSo(taoHoSo("HS02"));
 
-        kiemTra("Xoa ho so ton tai",
+        kiemTra("Xóa hồ sơ tồn tại",
                 vt2.xoaHoSo("HS02")
                 && vt2.timHoSo("HS02") == null);
 
@@ -105,7 +105,7 @@ public class TestRunner {
         // TEST 05: Tu choi ho so null va ma rong
         ViTriTuyenDung vt3 = taoViTri(2);
 
-        kiemTra("Kiem tra ho so null va ma rong",
+        kiemTra("Kiểm tra hồ sơ null và mã rỗng",
                 !vt3.nopHoSo(null)
                 && !vt3.nopHoSo(taoHoSo(" ")));
 
@@ -115,7 +115,7 @@ public class TestRunner {
         HoSoUngVien hs4 = taoHoSo("HS04");
         vt4.nopHoSo(hs4);
 
-        kiemTra("Diem ho so khi khong co yeu cau = 10",
+        kiemTra("Điểm hồ sơ khi không có yêu cầu = 10",
                 bangNhau(vt4.tinhDiemHoSo(hs4), 10.0));
 
 
@@ -126,7 +126,7 @@ public class TestRunner {
 
         ArrayList<KetQuaUngTuyen> dsKQ5 = vt5.xetDuyetHoSo();
 
-        kiemTra("Xet duyet ho so dat",
+        kiemTra("Xét tuyển hồ sơ đạt",
                 dsKQ5.size() == 1
                 && KetQuaUngTuyen.TT_DAT_HO_SO.equals(
                         dsKQ5.get(0).getTrangThaiUngTuyen()));
@@ -197,7 +197,7 @@ public class TestRunner {
         ArrayList<HoSoUngVien> dsDat8 =
                 vt8.chotKetQuaVong(1, 6.0);
 
-        kiemTra("Cham diem va chot vong",
+        kiemTra("Chấm điểm và chốt vòng",
                 chamDiem
                 && !chamLanHai
                 && dsDat8.size() == 1);
@@ -205,7 +205,12 @@ public class TestRunner {
 
         // TEST 11: Xep hang va tuyen dung theo chi tieu
         ViTriTuyenDung vt9 = taoViTri(1);
-
+        
+        // (BS)
+        for (PhongVan pv : vt9.layDanhSachPhongVan()) {
+            System.out.println(pv.getHoSo().getMaHS() + ": " + pv.getGioPhongVan()); //
+        }
+        
         HoSoUngVien a = taoHoSo("HS09");
         HoSoUngVien b = taoHoSo("HS10");
 
@@ -238,7 +243,7 @@ public class TestRunner {
         ArrayList<KetQuaUngTuyen> dsTrungTuyen =
                 vt9.chotKetQuaTuyenDung(1);
 
-        kiemTra("Xep hang va tuyen dung dung chi tieu",
+        kiemTra("Xếp hạng và tuyển dụng đúng chỉ tiêu",
                 soLich == 2
                 && chamA && chamB
                 && dsDat9.size() == 2
@@ -257,23 +262,23 @@ public class TestRunner {
         ArrayList<KetQuaUngTuyen> dsChotLanHai =
                 vt9.chotKetQuaTuyenDung(1);
 
-        kiemTra("Chot tuyen dung lan hai khong tuyen trung",
+        kiemTra("Chốt tuyển dụng lần hai không tuyển trúng",
                 dsChotLanHai.size() == 1
                 && vt9.demSoTrungTuyen() == 1);
 
 
         // TONG KET
         System.out.println("\n====================================");
-        System.out.println(" TONG KET KIEM THU");
+        System.out.println(" TỔNG KẾT KIỂM THỬ ");
         System.out.println("====================================");
         System.out.println("PASS: " + soPass);
         System.out.println("FAIL: " + soFail);
-        System.out.println("TONG: " + (soPass + soFail));
+        System.out.println("TỔNG: " + (soPass + soFail));
 
         if (soFail == 0) {
-            System.out.println("KET QUA: TAT CA KIEM THU DAT");
+            System.out.println("KẾT QUẢ: TÁT CẢ KIỂM THỬ ĐẠT");
         } else {
-            System.out.println("KET QUA: CAN KIEM TRA LAI");
+            System.out.println("KẾT QUẢ: CẦN KIỂM TRA LẠI");
         }
     }
 }

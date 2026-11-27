@@ -2,6 +2,8 @@ package model;
 
 import java.io.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
@@ -820,8 +822,23 @@ public class ViTriTuyenDung {
     	if(vong < 1 || dsUngVien == null || dsHoSoUngVien == null || dsKetQua == null) {
     		return 0;
     	}
+    	// Tránh bị trùng ngày-giờ phỏng vấn với nhau. (BS)
+    	LocalDate ngayBatDau = TienIch.parseNgay(ngay);
+    	LocalTime gioBatDau;
     	
-    	int cnt = 0;
+    	try {
+    		gioBatDau = LocalTime.parse(gio.trim(), DateTimeFormatter.ofPattern("H:mm"));
+    	   	}
+    	    catch (RuntimeException e) {
+    	    	return 0;   	    
+    	    }
+    	    if(ngayBatDau == null) {
+    	    	return 0;
+    	    }
+    	    LocalDateTime mocLich = LocalDateTime.of(ngayBatDau, gioBatDau); //
+    	
+    	    
+    	    int cnt = 0;
     	
     	for(HoSoUngVien hs : dsUngVien) {
     		if(hs == null || hs.getMaHS() == null || hs.getMaHS().trim().isEmpty()) {
@@ -877,9 +894,18 @@ public class ViTriTuyenDung {
     		
     		pv.setVong(vong);
     		
-    		if(!pv.datLich(ngay, gio)) {
+    		// Xếp các khung giờ của mỗi ứng viên cách nhau 30 phút nha. (BS)
+    		LocalDateTime lichCaNhan = mocLich.plusMinutes(30L * cnt);
+    		
+    		String ngayCaNhan = 
+    		       lichCaNhan.toLocalDate().format(DateTimeFormatter.ofPattern("dd/MM/uuuu"));
+    		String gioCaNhan = 
+    			   lichCaNhan.toLocalTime().format(DateTimeFormatter.ofPattern("H:mm"));
+    		
+    		
+    		if(!pv.datLich(ngayCaNhan, gioCaNhan)) {
     			continue;
-    		}
+    		} //
     		
     		if(themPhongVan(pv)) {
     			kq.capNhatTrangThai(KetQuaUngTuyen.TT_PHONG_VAN);
@@ -1373,6 +1399,13 @@ public class ViTriTuyenDung {
     
     public static void demoTuyenChon() {
     	
+    	// Sửa ngày cố định (BS)
+    	String ngayVong1 = LocalDate.now().plusDays(1)
+    	        .format(DateTimeFormatter.ofPattern("dd/MM/uuuu"));
+    	String ngayVong2 = LocalDate.now().plusDays(2)
+    	        .format(DateTimeFormatter.ofPattern("dd/MM/uuuu"));
+    	
+    	
     	ViTriTuyenDung vt = new ViTriTuyenDung("Java Developer", "TPHCM", 2, 2500, 1200, "VT01", "Lap trinh backend");
     	
     	YC_KNghiem ycKN = new YC_KNghiem("Công nghệ thông tin", 2);
@@ -1418,7 +1451,7 @@ public class ViTriTuyenDung {
     	ArrayList<HoSoUngVien> dsMoi = new ArrayList<>(Arrays.asList(nam, duong, mai, hung));
     	
     	System.out.println("Số cuộc phỏng vấn tạo được: "
-    			+ vt.taoLichPhongVan(1, "25/11/2026", "9:00", "Online", "Zoom", "Anh Hùng", dsMoi));
+    			+ vt.taoLichPhongVan(1, ngayVong1, "9:00", "Online", "Zoom", "Anh Hùng", dsMoi));
     	
     	vt.chamDiemPhongVan("VT01-V1-HS01", 8.0, "Tốt");
     	vt.chamDiemPhongVan("VT01-V1-HS02", 5.0, "Yếu kỹ thuật");
@@ -1436,9 +1469,9 @@ public class ViTriTuyenDung {
     	
     	System.out.println("\n=====  PHONG VAN VONG 2 =====");
     	System.out.println("Thử xếp Dương (đã bị loại) vào vòng 2, số cuộc tạo được: "
-    			+ vt.taoLichPhongVan(2, "25/11/2026", "14:00", "Trực tiếp", "Phòng 301", "Chị Lan", new ArrayList<>(Arrays.asList(duong))) + " (mong đợi: 0)");
+    			+ vt.taoLichPhongVan(2, ngayVong2, "14:00", "Trực tiếp", "Phòng 301", "Chị Lan", new ArrayList<>(Arrays.asList(duong))) + " (mong đợi: 0)");
     	System.out.println("Số cuộc phỏng vấn vòng 2 tạo được: "
-    			+ vt.taoLichPhongVan(2, "25/11/2026", "14:00", "Trực tiếp", "Phòng 301", "Chị Lan", dat1));
+    			+ vt.taoLichPhongVan(2, ngayVong2, "14:00", "Trực tiếp", "Phòng 301", "Chị Lan", dat1));
     	
     	vt.chamDiemPhongVan("VT01-V2-HS01", 9.0, "Rất tốt");
     	vt.chamDiemPhongVan("VT01-V2-HS03", 7.5, "Khá");

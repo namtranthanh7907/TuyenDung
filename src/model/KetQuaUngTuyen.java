@@ -9,12 +9,12 @@ import java.util.*;
 public class KetQuaUngTuyen {
 	
 	
-	public static final String TT_CHO = "Cho xet duyet";
-	public static final String TT_DAT_HO_SO = "Dat ho so";
-	public static final String TT_PHONG_VAN = "Dang phong van";
-	public static final String TT_TRUNGTUYEN = "Trung tuyen";
-	public static final String TT_LOAI = "Loai";
-	public static final String TT_KHONG_TRUNGTUYEN = "Khong trung tuyen";
+	public static final String TT_CHO = "Chờ xét tuyển";
+	public static final String TT_DAT_HO_SO = "Đạt hồ sơ";
+	public static final String TT_PHONG_VAN = "Đang phỏng vấn";
+	public static final String TT_TRUNGTUYEN = "Trúng tuyển!";
+	public static final String TT_LOAI = "Loại";
+	public static final String TT_KHONG_TRUNGTUYEN = "Không trúng tuyển!";
 
     /**
      * Default constructor
