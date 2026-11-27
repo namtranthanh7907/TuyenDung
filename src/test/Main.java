@@ -1,22 +1,31 @@
 package test;
 
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 
+import model.AYeuCauTuyenDung;
 import model.CongTy;
 import model.DotTuyenDung;
 import model.HoSoUngVien;
+import model.KetQuaUngTuyen;
+import model.PhongVan;
 import model.QuaTrinhLamViec;
 import model.TapDoan;
 import model.ThongKeKinhNghiem;
 import model.TienIch;
 import model.ViTriTuyenDung;
+import model.YC_BangCap;
+import model.YC_ChuyenNganh;
+import model.YC_KNghiem;
+import model.YC_TrinhDo;
 
 public class Main {
 	
 	
 	
 	public static void main(String[] args) {
-		demoGD3();
+		demoGD4();
 	}
 	
 	
@@ -330,7 +339,7 @@ public class Main {
         System.out.println("Dia chi sau cap nhat: "
                 + hs1.getDiaChiThuongTru());
         
-        // 6. Thong ke kinh nghiem
+        //thong ke kinh nghiem
         System.out.println("\n--- THONG KE KINH NGHIEM ---");
 
         System.out.println("So thang Marketing: "
@@ -367,5 +376,279 @@ public class Main {
 	
 	public static void demoGD4() {
 		
+		System.out.println("\n========== GD4 - QUY TRINH TUYEN CHON ==========");
+		
+		System.out.println("\n---: THIET LAP YEU CAU TUYEN DUNG ---");
+
+	    ViTriTuyenDung vt = new ViTriTuyenDung(
+	            "Java Developer",
+	            "TPHCM",
+	            2,
+	            2500,
+	            1200,
+	            "VT04",
+	            "Phat trien ung dung Java Backend");
+	    //tao cac yeu cau tuyen dung
+	    AYeuCauTuyenDung yc1 = new YC_BangCap(
+	            "YC01", 5, true, "Ky su", "Bang ky su");
+
+	    AYeuCauTuyenDung yc2 = new YC_KNghiem(
+	            "YC02", 5, true, "Java", 2);
+
+	    AYeuCauTuyenDung yc3 = new YC_TrinhDo(
+	            "YC03", 4, true, "Dai hoc");
+
+	    AYeuCauTuyenDung yc4 = new YC_ChuyenNganh(
+	            "YC04", 5, true, "Cong nghe thong tin");
+
+	    System.out.println("Them yeu cau bang cap: " + vt.themYeuCau(yc1));
+	    System.out.println("Them yeu cau kinh nghiem: " + vt.themYeuCau(yc2));
+	    System.out.println("Them yeu cau trinh do: " + vt.themYeuCau(yc3));
+	    System.out.println("Them yeu cau chuyen nganh: " + vt.themYeuCau(yc4));
+	    
+	    
+	    
+	    
+	    
+	    
+	    System.out.println("\n--- TIEP NHAN HO SO ---");
+
+	    //su dung du lieu da co trong demoGD3
+	    HoSoUngVien hs1 = new HoSoUngVien(
+	            "HS01", "Tran Thanh Nam", "07/09/2007",
+	            "TPHCM", "Nam", "Dai hoc",
+	            "a@gmail.com", "0900000001",
+	            "Ky su", "Cong nghe thong tin",
+	            1.70, 65.0);
+
+	    HoSoUngVien hs2 = new HoSoUngVien(
+	            "HS02", "Truong Tung Duong", "20/05/2007",
+	            "TPHCM", "Nu", "Dai hoc",
+	            "b@gmail.com", "0900000002",
+	            "Cu nhan", "Marketing",
+	            1.60, 50.0);
+	    
+	    HoSoUngVien hs3 = new HoSoUngVien(
+	            "HS03", "Nguyen Van C", "15/03/2001",
+	            "TPHCM", "Nam", "Dai hoc",
+	            "c@gmail.com", "0900000003",
+	            "Ky su", "Cong nghe thong tin",
+	            1.72, 68.0);
+
+	    // Bo sung kinh nghiem Java
+	    hs3.themKinhNghiem("Java", 4);
+	    hs3.themNgoaiNgu("Tieng Anh", "C1");
+
+	    //bo sung kinh nghiem nhu demoGD3
+	    hs1.themKinhNghiem("Marketing", 2);
+	    hs1.themKinhNghiem("Java", 3);
+	    hs1.themNgoaiNgu("Tieng Anh", "B2");
+
+	    hs2.themKinhNghiem("Marketing", 4);
+	    hs2.themNgoaiNgu("Tieng Anh", "C1");
+
+	    System.out.println("Nop ho so HS01: " + vt.nopHoSo(hs1));
+	    System.out.println("Nop ho so HS02: " + vt.nopHoSo(hs2));
+	    System.out.println("Nop ho so HS03: " + vt.nopHoSo(hs3));
+
+	    System.out.println("Nop trung HS01: " + vt.nopHoSo(hs1));
+	    System.out.println("Tong so ung vien: " + vt.demSoLuongUngVien());
+
+	    System.out.println("Tim HS01: " + vt.timHoSo("HS01").getHoTen());
+	    
+	    
+	    
+	    
+	    System.out.println("\n--- LOC HO SO PHU HOP ---");
+
+	    System.out.println("HS01 dap ung yeu cau: " + vt.kiemTraYeuCau(hs1));
+	    System.out.println("HS02 dap ung yeu cau: " + vt.kiemTraYeuCau(hs2));
+	    System.out.println("HS03 dap ung yeu cau: " + vt.kiemTraYeuCau(hs3));
+
+	    System.out.println("Diem ho so HS01: " + vt.tinhDiemHoSo(hs1));
+	    System.out.println("Diem ho so HS02: " + String.format("%.2f", vt.tinhDiemHoSo(hs2)));
+	    System.out.println("Diem ho so HS03: " + String.format("%.2f", vt.tinhDiemHoSo(hs3)));
+
+	    ArrayList<HoSoUngVien> dsHoSoDat = vt.locHoSoPhuHop();
+
+	    System.out.println("\nDanh sach ho so phu hop:");
+
+	    for (HoSoUngVien hs : dsHoSoDat) {
+	        System.out.println(hs.getMaHS() + " - " + hs.getHoTen());
+	    }
+	    
+	    
+	    
+	    
+	    
+	    
+	    
+	    System.out.println("\n--- XET DUYET HO SO ---");
+
+	    ArrayList<KetQuaUngTuyen> dsKetQua = vt.xetDuyetHoSo();
+
+	    for (KetQuaUngTuyen kq : dsKetQua) {
+	        System.out.println(kq);
+	    }
+
+	    System.out.println("Ket qua HS01: "
+	            + vt.timKetQua("HS01").getTrangThaiUngTuyen());
+
+	    System.out.println("Ket qua HS02: "
+	            + vt.timKetQua("HS02").getTrangThaiUngTuyen());
+	    
+	    System.out.println("Ket qua HS03: "
+	            + vt.timKetQua("HS03").getTrangThaiUngTuyen());
+	    
+	    
+	    System.out.println("\n--- TAO CUOC PHONG VAN VONG 1 ---");
+
+	    LocalDate ngayMoPhong = LocalDate.now().plusDays(1);
+	    LocalDate ngayDaPhongVan = LocalDate.now().minusDays(1);
+
+	    DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+	    //tao lich phong van cho cac ho so dat yeu cau
+	    int soLichV1 = vt.taoLichPhongVan(
+	            1,
+	            ngayMoPhong.format(fmt),
+	            "09:00",
+	            "Truc tiep",
+	            "Van phong ABC",
+	            "Nguyen Van A",
+	            dsHoSoDat);
+
+	    System.out.println("So lich phong van vong 1: " + soLichV1);
+
+	    System.out.println("\nDanh sach phong van vong 1:");
+	    
+	    
+	    for (PhongVan pv : vt.layPhongVanTheoVong(1)) {
+
+	        // Mo phong mot cuoc phong van da dien ra.
+	        // Ngay duoc chuyen ve qua khu de cho phep cham diem.
+	        pv.setNgayPhongVan(ngayDaPhongVan.format(fmt));
+	        pv.setGioPhongVan("09:00");
+
+	        System.out.println(pv.layThongTinPhongVan());
+	    }
+	    
+	    System.out.println("Tong so cuoc phong van: "
+	            + vt.layDanhSachPhongVan().size());
+
+	    System.out.println("So ung vien vong 1: "
+	            + vt.layDanhSachUngVienPhongVan(1).size());
+	    
+	    
+	    
+	    
+	    
+	    
+	    
+	    System.out.println("\n--- DANH GIA VONG 1 ---");
+
+	    for (PhongVan pv : vt.layPhongVanTheoVong(1)) {
+
+	        System.out.println("Cham diem " + pv.getIdPV() + ": "
+	                + vt.chamDiemPhongVan(
+	                        pv.getIdPV(),
+	                        8.5,
+	                        "Kien thuc Java tot, tu duy logic tot"));
+	    }
+
+	    ArrayList<HoSoUngVien> dsDatV1 = vt.chotKetQuaVong(1, 7.0);
+
+	    System.out.println("\nDanh sach dat vong 1:");
+
+	    for (HoSoUngVien hs : dsDatV1) {
+	        System.out.println(hs.getMaHS() + " - " + hs.getHoTen());
+	    }
+	    
+	    
+	    
+	    
+	    
+	    
+	    
+	    System.out.println("\n--- PHONG VAN VONG 2 ---");
+
+	    int soLichV2 = vt.taoLichPhongVan(
+	            2,
+	            ngayMoPhong.format(fmt),
+	            "14:00",
+	            "Truc tiep",
+	            "Van phong ABC",
+	            "Tran Van B",
+	            dsDatV1);
+
+	    System.out.println("So lich phong van vong 2: " + soLichV2);
+
+	    for (PhongVan pv : vt.layPhongVanTheoVong(2)) {
+
+	        // Mo phong cuoc phong van da dien ra
+	        pv.setNgayPhongVan(ngayDaPhongVan.format(fmt));
+	        pv.setGioPhongVan("10:00");
+
+	        System.out.println(pv.layThongTinPhongVan());
+
+	        System.out.println("Cham diem vong 2: "
+	                + vt.chamDiemPhongVan(
+	                        pv.getIdPV(),
+	                        9.0,
+	                        "Ky nang giai quyet van de tot"));
+	    }
+
+	    ArrayList<HoSoUngVien> dsDatV2 = vt.chotKetQuaVong(2, 8.0);
+
+	    System.out.println("\nDanh sach dat vong 2:");
+
+	    for (HoSoUngVien hs : dsDatV2) {
+	        System.out.println(hs.getMaHS() + " - " + hs.getHoTen());
+	    }
+	    
+	    
+	    
+	    
+	    
+	    
+	    System.out.println("\n--- TINH DIEM VA XEP HANG ---");
+
+	    System.out.println("Diem phong van trung binh HS01: "
+	            + vt.tinhDiemPhongVanTB(hs1));
+	    
+	    System.out.println("Diem phong van trung binh HS03: "
+	            + vt.tinhDiemPhongVanTB(hs3));
+
+	    System.out.println("Diem tong ket HS01: "
+	            + vt.tinhDiemTongKet(hs1));
+	    
+	    System.out.println("Diem tong ket HS03: "
+	            + vt.tinhDiemTongKet(hs3));
+
+	    System.out.println("\nBang xep hang ung vien:");
+
+	    ArrayList<KetQuaUngTuyen> dsXepHang =
+	            vt.xepHangUngVien(ViTriTuyenDung.TC_TONG_DIEM);
+
+	    int hang = 1;
+
+	    for (KetQuaUngTuyen kq : dsXepHang) {
+	        System.out.println("Hang " + hang++ + ": " + kq);
+	    }
+
+	    // Chot ket qua tuyen dung sau khi hoan tat vong cuoi
+	    ArrayList<KetQuaUngTuyen> dsTrungTuyen =
+	            vt.chotKetQuaTuyenDung(2);
+
+	    System.out.println("\n--- KET QUA TUYEN DUNG CUOI CUNG ---");
+
+	    System.out.println("So ung vien trung tuyen: " + dsTrungTuyen.size());
+
+	    for (KetQuaUngTuyen kq : dsTrungTuyen) {
+	        System.out.println(kq);
+	    }
+	    
 	}
+	
+	
 }
