@@ -89,7 +89,7 @@ public class YC_KNghiem extends AYeuCauTuyenDung {
         	return 0.0;
         }
         if(soNamToiThieu <= 0) {
-        	return 1.0;
+        	return 5.0;
         }
         
         return Math.min(1.0, (double) hs.laySoNamKinhNghiemTongHop(linhVucYeuCau) / soNamToiThieu);

@@ -84,4 +84,10 @@ public abstract class AYeuCauTuyenDung{
 		return "Ma yeu cau: " + maYeuCau + ", Do uu tien: " + doUuTien + ", Bat buoc: " + batBuoc;
 	}
 
+	
+	public static void main(String[] args) {
+		AYeuCauTuyenDung yc8 = new YC_NgoaiNgu(
+	            "YC08", 5, true, "Tieng Anh", "B2");
+		
+	}
 }

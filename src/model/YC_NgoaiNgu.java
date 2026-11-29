@@ -37,6 +37,7 @@ public class YC_NgoaiNgu extends AYeuCauTuyenDung {
 		super(maYeuCau, doUuTien, batBuoc);
 		this.tenNgoaiNgu = tenNgoaiNgu;
 		this.trinhDoToiThieu = trinhDoToiThieu;
+		
 	}
 
 
@@ -63,7 +64,7 @@ public class YC_NgoaiNgu extends AYeuCauTuyenDung {
      */
 	
 	private static int bac(String td) {
-		for(int i = 0; i < THANG.length; i++) {
+		for(int i = 0; i <= THANG.length; i++) {
 			if(TienIch.khop(THANG[i], td)) {
 				return i;
 			}
@@ -71,6 +72,7 @@ public class YC_NgoaiNgu extends AYeuCauTuyenDung {
 		
 		return -1;
 	}
+	
 	
 	private int bacUngVien(HoSoUngVien hs) {
 		if(hs == null) {
@@ -109,5 +111,13 @@ public class YC_NgoaiNgu extends AYeuCauTuyenDung {
     	return "Yeu cau ngoai ngu: " + tenNgoaiNgu + " tu " + trinhDoToiThieu
     				+ " tro len (" + super.toString() + ")";
     }
+    
+    public static void main(String[] args) {
+    	AYeuCauTuyenDung yc8 = new YC_NgoaiNgu(
+	            "YC08", 5, true, "Tieng Anh", "B2");
+    	
+    	System.out.println(yc8);
+	}
+    
 
 }

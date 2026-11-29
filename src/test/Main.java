@@ -17,8 +17,12 @@ import model.TienIch;
 import model.ViTriTuyenDung;
 import model.YC_BangCap;
 import model.YC_ChuyenNganh;
+import model.YC_GTinh;
 import model.YC_KNghiem;
+import model.YC_NgoaiHinh;
+import model.YC_NgoaiNgu;
 import model.YC_TrinhDo;
+import model.YC_Tuoi;
 
 public class Main {
 	
@@ -80,21 +84,15 @@ public class Main {
         System.out.println("Vi tri luong cao nhat: " + dot1.timViTriLuongCaoNhat().getTenViTri());
         System.out.println("Vi tri co chi tieu cao nhat: "
                 + dot1.timViTriCoSoLuongTuyenCaoNhat().getTenViTri());
-        System.out.println("Vi tri co nhieu ho so nhat: "
-                + dot1.timViTriCoNhieuHoSoNhat().getTenViTri());
 
-        System.out.println("So luot ho so: "
-                + dot1.demTongLuotHoSoUngTuyen());
 
         System.out.println("So vi tri con chi tieu: "
                 + dot1.demViTriConChiTieu());
 
-        System.out.println("So ho so dat yeu cau: "
-                + dot1.demTongHoSoDatYeuCau());
 
         System.out.print("Loc vi tri luong toi thieu tu 1000: " );
         for(ViTriTuyenDung vt : dot1.locViTriTheoLuongToiThieu(1000)) {
-        	System.out.print(vt.getTenViTri() + " ");
+        	System.out.print(vt.getMaViTri() + "-" + vt.getTenViTri() + ". ");
         }
 
         dot1.sapXepViTriTheoTen();
@@ -120,7 +118,7 @@ public class Main {
                 "tech@gmail.com", "0283333333");
         
      //them dot vao cong ty
-        System.out.println("\n--- QUAN LY CONG TY ---");
+        System.out.println("\n\n--- QUAN LY CONG TY ---");
 
         ct1.themDotTuyenDung(dot1);
         ct2.themDotTuyenDung(dot2);
@@ -302,7 +300,7 @@ public class Main {
 
         System.out.println("So thang lam viec QT1: "
                 + qt1.tinhSoThangLamViec());
-
+        //cap nhat vi tri lam viec
         qt1.capNhatQuaTrinhLamViec("Chuyen vien Marketing");
 
         System.out.println("Thong tin QT1 sau cap nhat: " + qt1);
@@ -323,8 +321,6 @@ public class Main {
         System.out.println("Trinh do tieng Anh: "
                 + hs1.layTrinhDoNgoaiNgu("Tieng Anh"));
 
-        System.out.println("Tim khoa Marketing: "
-                + hs1.timKhoa(hs1.getLinhVuc_KNghiem(), "marketing"));
 
         hs1.themKinhNghiem("Java", 4);
         hs1.themNgoaiNgu("Tieng Nhat", "N3");
@@ -345,10 +341,7 @@ public class Main {
         System.out.println("So thang Marketing: "
                 + hs1.tinhSoThangLamViec("Marketing"));
 
-        System.out.println("So thang Java: "
-                + hs1.tinhSoThangLamViec("Java"));
-
-        System.out.println("So nam kinh nghiem tong hop Marketing: "
+        System.out.println("So nam kinh nghiem tong hop cua linh vuc Marketing: "
                 + hs1.laySoNamKinhNghiemTongHop("Marketing"));
 
         System.out.println("Tom tat kinh nghiem Marketing: "
@@ -357,10 +350,8 @@ public class Main {
         System.out.println("Tom tat kinh nghiem Java: "
                 + hs1.tomTatKinhNghiem("Java"));
 
-        System.out.println("Tom tat linh vuc: "
-                + hs1.tomTatLinhVuc());
 
-        System.out.println("Tong so thang kinh nghiem: "
+        System.out.println("Tong so thang lam viec: "
                 + ThongKeKinhNghiem.tinhTongSoThang(hs1));
 
         System.out.println("So thang Marketing tinh bang ThongKe: "
@@ -391,20 +382,36 @@ public class Main {
 	    //tao cac yeu cau tuyen dung
 	    AYeuCauTuyenDung yc1 = new YC_BangCap(
 	            "YC01", 5, true, "Ky su", "Bang ky su");
-
+	    int soNam = 2;
 	    AYeuCauTuyenDung yc2 = new YC_KNghiem(
-	            "YC02", 5, true, "Java", 2);
+	            "YC02", soNam > 2 ? 5 : 3, false, "Java", soNam);
 
 	    AYeuCauTuyenDung yc3 = new YC_TrinhDo(
 	            "YC03", 4, true, "Dai hoc");
 
 	    AYeuCauTuyenDung yc4 = new YC_ChuyenNganh(
 	            "YC04", 5, true, "Cong nghe thong tin");
-
+	    
+	    AYeuCauTuyenDung yc5 = new YC_GTinh(
+	            "YC05", 0, false, "");
+	    
+	    AYeuCauTuyenDung yc6 = new YC_NgoaiHinh(
+	            "YC06", 0, false, 1.0, 1.7, 40, 100);
+	    
+	    AYeuCauTuyenDung yc7 = new YC_Tuoi(
+	            "YC07", 1, false, 22, 50);
+	    
+	    AYeuCauTuyenDung yc8 = new YC_NgoaiNgu(
+	            "YC08", 5, true, "Tieng Anh", "B2");
+	    
 	    System.out.println("Them yeu cau bang cap: " + vt.themYeuCau(yc1));
 	    System.out.println("Them yeu cau kinh nghiem: " + vt.themYeuCau(yc2));
 	    System.out.println("Them yeu cau trinh do: " + vt.themYeuCau(yc3));
 	    System.out.println("Them yeu cau chuyen nganh: " + vt.themYeuCau(yc4));
+	    System.out.println("Them yeu cau gioi tinh: " + vt.themYeuCau(yc5));	    
+	    System.out.println("Them yeu cau ngoai hinh: " + vt.themYeuCau(yc6));
+	    System.out.println("Them yeu cau tuoi: " + vt.themYeuCau(yc7));
+	    System.out.println("Them yeu cau ngoai ngu: " + vt.themYeuCau(yc8));
 	    
 	    
 	    
@@ -436,12 +443,12 @@ public class Main {
 	            1.72, 68.0);
 
 	    // Bo sung kinh nghiem Java
-	    hs3.themKinhNghiem("Java", 4);
-	    hs3.themNgoaiNgu("Tieng Anh", "C1");
+	    hs3.themKinhNghiem("Java", 1);
+	    hs3.themNgoaiNgu("Tieng Anh", "B2");
 
 	    //bo sung kinh nghiem nhu demoGD3
-	    hs1.themKinhNghiem("Marketing", 2);
-	    hs1.themKinhNghiem("Java", 3);
+	    hs1.themKinhNghiem("Marketing", 3);
+	    hs1.themKinhNghiem("Java", 10);
 	    hs1.themNgoaiNgu("Tieng Anh", "B2");
 
 	    hs2.themKinhNghiem("Marketing", 4);
@@ -465,7 +472,7 @@ public class Main {
 	    System.out.println("HS02 dap ung yeu cau: " + vt.kiemTraYeuCau(hs2));
 	    System.out.println("HS03 dap ung yeu cau: " + vt.kiemTraYeuCau(hs3));
 
-	    System.out.println("Diem ho so HS01: " + vt.tinhDiemHoSo(hs1));
+	    System.out.println("Diem ho so HS01: " + String.format("%.2f", vt.tinhDiemHoSo(hs1)));
 	    System.out.println("Diem ho so HS02: " + String.format("%.2f", vt.tinhDiemHoSo(hs2)));
 	    System.out.println("Diem ho so HS03: " + String.format("%.2f", vt.tinhDiemHoSo(hs3)));
 
@@ -545,7 +552,7 @@ public class Main {
 	    
 	    
 	    
-	    System.out.println("\n--- DANH GIA VONG 1 ---");
+	    System.out.println("\n--- DANH GIA PHONG VAN VONG 1 ---");
 
 	    for (PhongVan pv : vt.layPhongVanTheoVong(1)) {
 
@@ -620,10 +627,10 @@ public class Main {
 	            + vt.tinhDiemPhongVanTB(hs3));
 
 	    System.out.println("Diem tong ket HS01: "
-	            + vt.tinhDiemTongKet(hs1));
+	            + String.format("%.2f", vt.tinhDiemTongKet(hs1)));
 	    
 	    System.out.println("Diem tong ket HS03: "
-	            + vt.tinhDiemTongKet(hs3));
+	            + String.format("%.2f", vt.tinhDiemTongKet(hs3)));
 
 	    System.out.println("\nBang xep hang ung vien:");
 
